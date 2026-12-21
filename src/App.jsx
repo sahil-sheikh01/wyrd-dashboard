@@ -1,7 +1,7 @@
 import { useState } from "react";
+import { Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar"
 import Home from "./pages/Home"
-import { Route, Routes } from "react-router-dom";
 import Works from "./pages/Works";
 
 const App = () => {
@@ -19,7 +19,7 @@ const App = () => {
       />
       <Routes>
         <Route path="/" element={<Home darkMode={darkMode} sidebar={sidebar} />} />
-        <Route path="/works" element={<Works />} />
+        <Route path="/works" element={<Works sidebar={sidebar} />} />
       </Routes>
     </div>
   )
