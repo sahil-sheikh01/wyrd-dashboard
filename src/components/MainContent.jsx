@@ -1,11 +1,13 @@
 import Card from "./Card"
+import Table from "./Table";
+import { Link } from "react-router-dom";
+import { LuMoveRight } from "react-icons/lu";
 import workData from "../../data/work-items.json";
-import WorkContent from "./WorkContent";
 
 const MainContent = ({ darkMode }) => {
 
-  const workItems = workData.items;
   const today = workData.today;
+  const workItems = workData.items;
 
   const date = new Date(today).toLocaleDateString("en-US", {
     weekday: "long",
@@ -33,7 +35,15 @@ const MainContent = ({ darkMode }) => {
         <Card jobs={dueJobs} label={"Due today"} color={darkMode ? "text-blue-400" : "text-blue-600"} />
       </div>
 
-      <WorkContent />
+      <div className="flex justify-between items-center">
+        <p>All work</p>
+        <Link to="/works" className="flex items-center gap-2 text-secondary/60 p-1 cursor-pointer hover:text-secondary">
+          View all
+          <LuMoveRight />
+        </Link>
+      </div>
+
+      <Table />
     </div>
   )
 }
