@@ -1,10 +1,21 @@
 import { LuBan, LuCircle, LuCircleCheck, LuEye, LuLoaderCircle } from "react-icons/lu"
 import workData from "../../data/work-items.json"
+import { useState } from "react";
 
 const Table = ({ searchQuery }) => {
 
+  const [activeStatus, setActiveStatus] = useState(null);
+
   const today = workData.today;
   const workItems = workData.items;
+
+  const status = {
+    todo: "To do",
+    in_progress: "Progress",
+    client_review: "Review",
+    blocked: "Blocked",
+    done: "Done",
+  };
 
   const statusColors = {
     todo: "bg-slate-200 text-slate-700",
@@ -53,11 +64,19 @@ const Table = ({ searchQuery }) => {
                 <p className="text-secondary/60">{item.type}</p>
               </div>
               <p>{item.client}</p>
-              <div className={`w-fit h-fit px-3 py-1 font-medium rounded-full ${statusColors[item.status]}`}>
-                <span className="md:hidden">{statusIcons[item.status]}</span>
-                <p className="hidden md:block">
-                  {item.status.replace("_", " ")}
-                </p>
+              <div className={`w-fit h-fit flex px-3 py-1 font-medium rounded-full relative ${statusColors[item.status]}`}>
+                <button onClick={() => setActiveStatus(activeStatus === item.id ? null : item.id)}>
+                  <span className="md:hidden">{statusIcons[item.status]}</span>
+                  <p className="hidden md:block">
+                    {status[item.status]}
+                  </p>
+                </button>
+                {
+                  activeStatus === item.id &&
+                  <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 bg-secondary/60 text-primary text-xs whitespace-nowrap px-2 py-1 rounded-full shadow-md md:hidden">
+                    {status[item.status]}
+                  </span>
+                }
               </div>
               <p className="md:hidden"></p>
               <p className={`${item.due < today && item.status !== "done" ? "text-rose-500" : ""}`}>{formatDate(item.due)}</p>
