@@ -1,0 +1,52 @@
+{
+  "production": [
+    {
+      "label": "All work",
+      "href": "#"
+    },
+    {
+      "label": "Shoots",
+      "href": "#"
+    },
+    {
+      "label": "Posts",
+      "href": "#"
+    },
+    {
+      "label": "Deliveries",
+      "href": "#"
+    }
+  ],
+  "clients": [
+    {
+      "label": "Sunrise Foods",
+      "href": "#"
+    },
+    {
+      "label": "Kestrel Motors",
+      "href": "#"
+    },
+    {
+      "label": "Bloom Skincare",
+      "href": "#"
+    },
+    {
+      "label": "Northwind Telecom",
+      "href": "#"
+    },
+    {
+      "label": "Halo Jewellers",
+      "href": "#"
+    }
+  ],
+  "internal": [
+    {
+      "label": "Admin",
+      "href": "#"
+    },
+    {
+      "label": "Hiring",
+      "href": "#"
+    }
+  ]
+}
