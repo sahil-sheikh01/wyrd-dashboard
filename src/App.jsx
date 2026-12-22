@@ -18,8 +18,8 @@ const App = () => {
         setSidebar={setSidebar}
       />
       <Routes>
-        <Route path="/" element={<Home darkMode={darkMode} sidebar={sidebar} />} />
-        <Route path="/works" element={<Works sidebar={sidebar} />} />
+        <Route path="/" element={<Home darkMode={darkMode} sidebar={sidebar} setSidebar={setSidebar} />} />
+        <Route path="/works" element={<Works sidebar={sidebar} setSidebar={setSidebar} />} />
       </Routes>
     </div>
   )

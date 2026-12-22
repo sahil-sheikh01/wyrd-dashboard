@@ -5,7 +5,7 @@ import Sidebar from "../components/Sidebar"
 import Table from "../components/Table"
 import workData from "../../data/work-items.json"
 
-const Works = ({ sidebar }) => {
+const Works = ({ sidebar, setSidebar }) => {
 
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -16,7 +16,11 @@ const Works = ({ sidebar }) => {
 
   return (
     <div className="min-h-0 flex flex-1 relative">
-      <Sidebar sidebar={sidebar} />
+      {
+        sidebar &&
+        <div onClick={() => setSidebar(false)} className="absolute inset-0 bg-black/30 z-10 md:hidden"></div>
+      }
+      <Sidebar sidebar={sidebar} setSidebar={setSidebar} />
       <div className="min-h-0 flex-1 flex flex-col gap-4 p-4">
         <div className="flex justify-between">
           <p>All work ({filteredItems.length})</p>
