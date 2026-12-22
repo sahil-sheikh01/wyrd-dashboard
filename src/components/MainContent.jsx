@@ -15,6 +15,19 @@ const MainContent = ({ darkMode }) => {
     day: "2-digit",
   }).toUpperCase();
 
+  const hour = new Date().getHours();
+
+  let greeting;
+  if (hour >= 5 && hour < 12) {
+    greeting = "Good morning";
+  } else if (hour >= 12 && hour < 17) {
+    greeting = "Good afternoon";
+  } else if (hour >= 17 && hour < 21) {
+    greeting = "Good evening";
+  } else {
+    greeting = "Good night";
+  }
+
   const totalJobs = workItems.length;
   const overdueJobs = workItems.filter((item) => item.due < today && item.status !== "done").length;
   const blockedJobs = workItems.filter((item) => item.status === "blocked").length;
@@ -24,7 +37,7 @@ const MainContent = ({ darkMode }) => {
     <div className="min-h-0 flex-1 flex flex-col gap-4 p-4">
       <div className="flex flex-col gap-1">
         <p className="text-sm text-secondary/60">{date}</p>
-        <h1 className="text-2xl">Good morning, team.</h1>
+        <h1 className="text-2xl">{greeting}, team.</h1>
         <p className="text-sm text-secondary/60">Here's your studio overview.</p>
       </div>
 
